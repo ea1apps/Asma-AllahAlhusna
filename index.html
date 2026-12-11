@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6237">
+<title>أسماء الله الحسنى</title>
+<meta name="claude:search" content="بطاقات قلابة لأسماء الله الحسنى التسعة والتسعين، على وجه كل بطاقة الاسم وعلى ظهرها معنى مبسط، بدرجات من اللون الأخضر من الفاتح إلى الغامق، مع خانة بحث. Flip cards for the 99 Names of Allah in Arabic, green shades from light to dark, with a search box; like study flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reverent, clear.
+   IDEA: a box of study cards in eleven shades of green, from new leaf to deep forest.
+   PICTURE: the grid of cards itself, each name in large Amiri calligraphy.
+   COLOUR and TYPE: warm paper ground, green cards, gold hairline; Amiri for names, Noto Naskh Arabic for meanings.
+   LAYOUT: one column page; note, search, then the cards; the note again at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ec,#0d1611);--ink:light-dark(#14281c,#e9f2ec);--soft:light-dark(#4d6455,#9fb7a7);--card:light-dark(#ffffff,#16231b);--line:light-dark(#dcd8c8,#2a3a30);--gold:#b8963e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Naskh Arabic",Amiri,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 40px}
+h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(34px,7vw,52px);line-height:1.2;margin:0 0 4px;text-align:center;color:light-dark(#1f6237,#9fdcae)}
+.sub{text-align:center;color:var(--soft);margin:0 0 16px;font-size:16px}
+.note{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.9;margin:0 0 18px}
+.note p{margin:0}
+.note a{color:light-dark(#1f6237,#9fdcae);font-weight:600;overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+<header>
+ <h1>أسماء الله الحسنى</h1>
+ <p class="sub">اضغط على البطاقة لترى المعنى</p>
+ <div class="note" id="noteTop"></div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font:inherit;font-size:17px;color:inherit}
+.search input:focus-visible{outline:3px solid #4fa866;outline-offset:1px}
+.tools button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:15px;font-weight:600;padding:6px 14px;cursor:pointer}
+.tools button:focus-visible{outline:3px solid #4fa866}
+.count{flex-basis:100%;color:var(--soft);font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:6px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}}
+.flip{perspective:900px;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.flip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{display:block;position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px;text-align:center;background:var(--c);color:var(--t);box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 20px -10px rgba(10,40,20,.45);overflow:hidden}
+.face::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:13px;pointer-events:none}
+.num{position:absolute;top:12px;inset-inline-start:14px;font-size:14px;opacity:.75;font-weight:600}
+.name{font-family:Amiri,serif;font-weight:700;font-size:clamp(30px,8.5vw,42px);line-height:1.35;text-wrap:balance}
+.name.long{font-size:clamp(24px,6.5vw,32px)}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:16px}
+.back .bn{font-family:Amiri,serif;font-weight:700;font-size:20px;line-height:1.3;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--gold) 60%,transparent);align-self:stretch}
+.back .m{font-size:15.5px;line-height:1.75;margin:auto 0;text-wrap:pretty}
+.back .m.long{font-size:13.5px;line-height:1.65}
+.flip[hidden]{display:none}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+mark{background:color-mix(in srgb,var(--gold) 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+footer .note{margin-top:28px}
+</style>
+<div class="tools">
+ <div class="search"><input id="q" type="search" placeholder="ابحث في الأسماء والمعاني…" aria-label="بحث" autocomplete="off"></div>
+ <button id="flipAll" type="button">اقلب الكل</button>
+ <p class="count" id="count" aria-live="polite"></p>
+</div>
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>لا توجد نتائج. جرّب كلمة أخرى.</p>
+
+<footer><div class="note" id="noteBottom"></div></footer>
+</div>
+
+<script>
+{
+const DATA=[["الله", "اسم دال على الذات الجامعة للصفات الإلهية كلها"], ["الرحمن", "واسع الرحمة لخلقه مؤمنهم وكافرهم فى معاشهم و معادهم"], ["الرحيم", "المعطى من الثواب أضعاف العمل، و لا يضيع لعامل عملا"], ["الملك", "المتصرف فى ملكه كما يشاء، المستغنى بنفسه عما سواه"], ["القدوس", "المنزه عن كل وصف يدركه حس أو خيال، الطاهر المطهر عن الآفات"], ["السلام", "السالم من العيوب و النقائض، الناشر سلامته على خلقه"], ["المؤمن", "المصدق نفسه و كتبه و رسله فيما بلغوه عنه، المؤمن عباده من الخوف"], ["المهيمن", "المسيطر على كل شئ بكمال قدرته، القائم على خلقه"], ["العزيز", "الغالب الذى لا نظير له و تشتد الحاجة إليه"], ["الجبار", "المنفذ مشيئته على سبيل الإجبار فى كل أحد"], ["المتكبر", "المتفرد بصفات العظمة و الكبرياء، المتكبر عن النقص و الحاجة"], ["الخالق", "المبدع لخلقه بإرادته على غير مثال سابق"], ["البارئ", "المميز لخلقه بالأشكال المختلفة بريئة من التفاوت و عدم التناسب"], ["المصور", "الذى أعطى لكل خلق صورة خاصة و هيئة مفردة"], ["الغفار", "الذى يستر القبيح فى الدنيا، و يتجاوز عنه فى الآخرة"], ["القهار", "الذى يقهر الجبابرة بالإماتة و الإذلال، و لا مرد لحكمه"], ["الوهاب", "المتفضل بالعطايا، المنعم بها دون استحقاق عليه"], ["الرزاق", "خالق الأرزاق، المتكفل بإيصالها إلى خلقه"], ["الفتاح", "الذى يفتح خزائن رحمته لعباده، و يعلى الحق و يخزى الباطل"], ["العليم", "المحيط علمه بكل شئ، و لا تخفى عليه خافية"], ["القابض", "قابض بره عمن يشاء من عباده حسب إرادته"], ["الباسط", "ناشر بره على من يشاء من عباده حسب إرادته"], ["الخافض", "الذى يخفض الكفار بالإشقاء، و يخفضهم فى دركات الجحيم"], ["الرافع", "الرافع المعلى للأقدار، يرفع أولياءه بالتقريب فى الدنيا و الآخرة"], ["المعز", "المعز للمؤمنين بطاعته، الغافر لهم برحمته، المانح لهم دار كرامته"], ["المذل", "مذل الكافرين بعصيانهم، مبوِّئ لهم دار عقوبته"], ["السميع", "الذى لا يغيب عنه مسموع و إن خفى، يعلم السر و أخفى"], ["البصير", "الذى يشاهد جميع الموجودات و لا تخفى عليه خافية"], ["الحكم", "الذى إليه الحكم و لا مرد لقضائه، و لا معقب لحكمه"], ["العدل", "الذى ليس فى قوله أو ملكه خلل، الكامل فى عدالته"], ["اللطيف", "البار بعباده، العالم بخفايا أموره، و لا تدركه حواسهم"], ["الخبير", "العالم بكل شئ ظاهره و باطنه، فلا يحدث شئ إلا بخبرته"], ["الحليم", "الذى لا يعجل الانتقام عجلة و طيشا مع غاية الاقتدار"], ["العظيم", "الذى لا تصل العقول إلى ذاته و ليس لعظمته بداية و لا نهاية"], ["الغفور", "الذى لا يؤاخذ على ذنوب التائبين، و يبدل السيئات حسنات"], ["الشكور", "المنعم على عباده بالثواب الجزيل على العمل القليل، بلا حاجة منه إليه"], ["العلى", "الذى علا بذاته و صفاته عن مدارك الخلق و حواسهم"], ["الكبير", "ذو الكبرياء و العظمة المتنزه عن أوهام خلقه و مداركهم"], ["الحفيظ", "حافظ الكون من الخلل، و حافظ أعمال عباده للجزاء، و حافظ كتابه"], ["المقيت", "خالق الأقوات و موصلها إلى الأبدان، و إلى القلوب الحكمة و المعرفة"], ["الحسيب", "الذى يكفى عباده حاجتهم و يحاسبهم بأعمالهم يوم القيامة"], ["الجليل", "عظيم القدر بجلاله وكماله فى ذاته و جميع صفاته"], ["الكريم", "الجواد المعطى الذى لا ينفد عطاؤه، و إذا وعد أوفى"], ["الرقيب", "الملاحظ لما يرعاه ملاحظة تامة دائمة و لا يغفل عنه أبدا"], ["المجيب", "الذى يجيب الداع إذا دعاه و يتفضل قبل الدعاء"], ["الواسع", "الذى وسع كرسيه و رحمته و رزقه جميع خلقه"], ["الحكيم", "المنزه عن فعل ما لا ينبغى، و ما لا يليق بجلاله و كماله"], ["الودود", "المتحبب إلى خلقه بمعرفته و عفوه و رحمته و رزقه و كفايته"], ["المجيد", "الشريف ذاته، الجميل أفعاله، الجزيل عطاؤه و نواله"], ["الباعث", "بعث الموتى للحساب و الجزاء و باعث رسله إلى خلقه"], ["الشهيد", "العالم بالأمور الظاهرة و الباطنة، المبين وحدانيته بالدلائل الواضحة"], ["الحق", "خالق كل شئ بحكمة، باعث من فى القبور للجزاء و الحساب"], ["الوكيل", "الموكول إليه الأمور و المصالح، المعتمد عليه عباده فى حاجاتهم"], ["القوى", "ذو القدرة التامة الكاملة، فلا يعجز عن شئ بحال"], ["المتين", "الثابت الذى لا يتزلزل، و العزيز الذى لا يغلب، فلا يعجز بحال"], ["الولى", "المحب أولياءه الناصر لهم، المذل أعداءه فى الدنيا و الآخرة"], ["الحميد", "المستحق للحمد و الثناء لجلال ذاته، و علو صفاته، و عظيم قدرته"], ["المحصى", "الذى لا يفوته دقيق و لا يعجزه جليل، و لا يشغله شئ عن شئ"], ["المبدئ", "الذى بدأ الخلق و أوجده من العدم على غير مثال سابق"], ["المعيد", "الذى يعيد الخلق إلى الموت ثم يعيدهم للحياة للحساب"], ["المحيى", "الذى يحيى الأجسام بإيجاد الأرواح فيها"], ["المميت", "الذى يميت الأجسام بنزع الأرواح منها"], ["الحى", "المتصف بالحياة الأبدية، فهو الباقى أزلا و أبدا"], ["القيوم", "القيم على كل شئ بالرعاية له و تقوم الأشياء و تدوم به"], ["الواجد", "الذى يجد كل ما يطلبه و يريده، و لا يضل عنه شئ"], ["الماجد", "كثير الإحسان و الأفضال، أو ذو المجد و الشرف التام الكامل"], ["الواحد", "المتفرد ذاتًا و صفات و أفعال بالألوهية و الربوبية"], ["الصمد", "السيد المقصود بالحوائج على الدوام، العظيم قدرته"], ["القادر", "المنفرد باختراع الموجودات المستغنى عن معونة غيره بلا عجز"], ["المقتدر", "الذى يقدر على ما يشاء و لا يمتنع عليه شئ"], ["المقدم", "مقدم أنبياءه و أولياءه بتقريبهم و هدايتهم معطيهم عوالى الرتب"], ["المؤخر", "مؤخر أعداءه بإبعادهم و ضرب الحجاب بينه و بينهم"], ["الأول", "السابق للأشياء كلها الموجود أولا و لا شئ قبله"], ["الآخِر", "الباقى بعد فناء خلقه جميعهم و لا نهاية له"], ["الظاهر", "الظاهر بآياته و علامات قدرته، المطلع على ما ظهر من الخلق"], ["الباطن", "المحتجب عن أنظار الخلق المطلع على ما بطن من الخلق"], ["الوالي", "المتولى للأشياء المتصرف فيها بمشيئته و حكمته و ينفذ فيها أمره"], ["المتعال", "المتنزه عن صفات المخلوقين، المرتفع عن صفات النقائص"], ["البر", "الذى لا يصدر عنه القبيح، العطوف على عباده المحسن إليهم"], ["التواب", "الذى ييسر للعصاة طريق التوبة و يقبلها منهم و يعفو عنهم"], ["المنتقم", "معاقب العصاة على أعمالهم و أقوالهم على قدر استحقاقهم"], ["العفو", "الذى يصفح عن الذنوب، و يترك مجازاة المسيئين إذا تابوا"], ["الرؤوف", "المنعم على عباده بالتوبة و المغفرة، العاطف عليهم برأفته و رحمته"], ["مالك الملك", "القادر تمام القدرة فلا مرد لقضائه، و لا معقب لحكمه"], ["ذو الجلال و الإكرام", "صاحب الشرف و الجلال و الكمال فى الصفات و الأفعال"], ["المقسط", "العادل فى حكمه المنتصف للمظلوم من الظالم بلا حيف أو جور"], ["الجامع", "جامع الخلق يوم القيامة للحساب و الجزاء"], ["الغنى", "المستغنى عن كل ما عداه، المفتقر إليه من سواه"], ["المغنى", "يغنى بفضله من يشاء من عباده، و كل غنى يرجع إليه"], ["المانع", "الذى يمنع بفضله من استحق المنع، و يمنع أولياءه من الكافرين"], ["الضار", "الذى ينزل الضرر على من يشاء من عباده بالعقاب و غيره"], ["النافع", "الذى يعم جميع خلقه بالخير و يزيد لمن يشاء"], ["النور", "النص قد ورد بتسمية الرب نورا، و بأن له نورا مضافا إليه، و بأنه نور السماوات و الأرض، و بأن حجابه نور"], ["الهادى", "هادى القلوب إلى الحق و ما فيه صلاحها دنيا و دينا"], ["البديع", "خالق الأشياء بلا مثال سابق، و لا نظير له فى ذاته و صفاته"], ["الباقى", "دائم الوجود بلا انتهاء، و لا يقبل الفناء"], ["الوارث", "الذى ترجع إليه الأملاك بعد فناء المُلّاك"], ["الرشيد", "الذى أرشد الخلق و هداهم إلى مصالحهم و يصرفهم بحكمته"], ["الصبور", "الذى لا يعاجل بالعقوبة، فيمهل و لا يهمل"]];
+const NOTE='هذا العمل كله من إعداد الدكتور أسامة عارف، بناءً على دراسته وقراءاته. والمقصود منه تبسيط معاني أسماء الله الحسنى وفق تأمّله وفهمه الشخصي. وجميعها متاحة هنا: ';
+const LINK='https://www.facebook.com/media/set/?set=a.120217183082716&type=3';
+for(const id of ['noteTop','noteBottom']){const p=document.createElement('p');p.textContent=NOTE;const a=document.createElement('a');a.href=LINK;a.target='_blank';a.rel='noopener';a.textContent='صفحة الدكتور أسامة عارف على فيسبوك';p.appendChild(a);document.getElementById(id).appendChild(p)}
+
+/* eleven shades of green, light to dark: one shade for every nine cards */
+const SHADES=['#e9f6ec','#d3eed9','#bce4c4','#a1d7ac','#84c893','#67b67a','#4ea265','#3b8c53','#2c7645','#1f5f37','#154a2b'];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=DATA.map(([f,b],i)=>{const g=Math.floor(i/9),bg=SHADES[g],tx=g<5?'#123222':'#f3fbf5';
+ return `<button class="flip" type="button" data-i="${i}" style="--c:${bg};--t:${tx}" aria-label="${esc(f)}، اضغط لرؤية المعنى">
+  <span class="in"><span class="face front"><span class="num">${ar(i+1)}</span><span class="name${f.length>9?' long':''}">${esc(f)}</span></span>
+  <span class="face back"><span class="bn">${esc(f)}</span><span class="m${b.length>90?' long':''}">${esc(b)}</span></span></span></button>`}).join('');
+const cards=[...grid.children];
+grid.addEventListener('click',e=>{const c=e.target.closest('.flip');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'))}});
+let allOn=false;
+document.getElementById('flipAll').onclick=e=>{allOn=!allOn;cards.forEach(c=>{if(!c.hidden)c.classList.toggle('on',allOn)});e.currentTarget.textContent=allOn?'أرجع الكل':'اقلب الكل'};
+
+/* search: ignores diacritics and the usual spelling variants (أ إ آ ا، ى ي، ة ه، ؤ ئ) */
+const norm=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/اّ/g,'ا').replace(/\s+/g,' ').trim();
+const IDX=DATA.map(([f,b])=>[norm(f),norm(b)]);
+const count=document.getElementById('count'),empty=document.getElementById('empty');
+function run(){const q=norm(document.getElementById('q').value);let n=0;
+ cards.forEach((c,i)=>{const [f,b]=IDX[i],hitF=!q||f.includes(q),hitB=q&&b.includes(q),show=hitF||hitB;c.hidden=!show;if(show)n++;
+  if(q&&hitB&&!hitF)c.classList.add('on');else if(q&&hitF)c.classList.remove('on')});
+ count.textContent=q?`${ar(n)} من ٩٩`:'٩٩ اسمًا';empty.hidden=n>0}
+document.getElementById('q').addEventListener('input',run);run();
+}
+</script>
+</body>
+</html>
